@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solarq — Especificación Arquitectónica · México &amp; Centroamérica</title>
+<meta name="description" content="Distribuidor exclusivo Hunter Douglas en México. Sistemas de cortinas, cielos rasos, pisos y ventilación para proyectos de alto nivel. 35 años de trayectoria.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;1,9..144,200;1,9..144,300;1,9..144,400&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#070706;--bg2:#0F0E0A;--bg3:#181712;--bg4:#201F18;
+  --gold:#C4A86C;--gold-lt:#D4BC88;--gold-dim:rgba(196,168,108,.09);
+  --stone:#9A8A76;--text:#EDE8DF;--text2:#635D55;--text3:#9A9085;
+  --line:rgba(255,255,255,.06);--line2:rgba(255,255,255,.035);
+  --ff-d:'Fraunces',Georgia,serif;--ff-u:'Syne',sans-serif;--ff-b:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--ff-b);font-weight:300;cursor:none;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* CURSOR */
+#cur{position:fixed;width:6px;height:6px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .22s,height .22s}
+#cur-r{position:fixed;width:32px;height:32px;border:1px solid rgba(196,168,108,.28);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .28s,height .28s}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;transition:all .45s}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:24px 64px;transition:all .45s}
+nav.scrolled .nav-inner{padding:13px 64px;background:rgba(7,7,6,.96);backdrop-filter:blur(24px);border-bottom:1px solid var(--line)}
+.n-logo{font-family:var(--ff-u);font-size:15px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--text);text-decoration:none;flex-shrink:0}
+.n-logo span{color:var(--gold)}
+.n-links{display:flex;gap:36px;list-style:none}
+.n-links a{font-family:var(--ff-u);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text2);text-decoration:none;transition:color .2s}
+.n-links a:hover{color:var(--text)}
+.n-right{display:flex;align-items:center;gap:14px}
+.n-phone{font-family:var(--ff-u);font-size:9.5px;font-weight:600;letter-spacing:.1em;color:var(--text3);text-decoration:none;transition:color .2s}
+.n-phone:hover{color:var(--gold)}
+.n-wa{display:flex;align-items:center;gap:7px;font-family:var(--ff-u);font-size:9.5px;font-weight:600;letter-spacing:.1em;color:#4ADE80;border:1px solid rgba(74,222,128,.2);padding:8px 16px;text-decoration:none;transition:background .2s}
+.n-wa:hover{background:rgba(74,222,128,.07)}
+.n-wa svg{width:13px;height:13px;fill:#4ADE80;flex-shrink:0}
+.n-cta{font-family:var(--ff-u);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--bg);background:var(--gold);padding:10px 22px;text-decoration:none;transition:opacity .2s}
+.n-cta:hover{opacity:.84}
+
+/* HERO */
+#hero{height:100vh;position:relative;overflow:hidden;display:flex;align-items:flex-end}
+.h-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=2000&q=85') center/cover;filter:brightness(.18) saturate(.7)}
+.h-grain{position:absolute;inset:0;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px}
+.h-over{position:absolute;inset:0;background:linear-gradient(to top,#070706 0%,rgba(7,7,6,.2) 55%,transparent 100%)}
+.h-side{position:absolute;inset:0;background:linear-gradient(105deg,rgba(7,7,6,.75) 0%,transparent 60%)}
+.h-cnt{position:relative;z-index:2;padding:0 64px 96px;max-width:1080px}
+.h-tag{font-family:var(--ff-u);font-size:9px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:28px;display:flex;align-items:center;gap:16px;opacity:.85}
+.h-tag::before{content:'';width:38px;height:1px;background:var(--gold);opacity:.6}
+h1.h-ttl{font-family:var(--ff-d);font-size:clamp(52px,7.8vw,116px);font-weight:300;line-height:.95;letter-spacing:-.03em;margin-bottom:36px}
+h1.h-ttl em{font-style:italic;font-weight:200;color:var(--stone)}
+.h-sub{font-size:15px;font-weight:300;color:var(--text2);max-width:500px;line-height:1.85;margin-bottom:52px}
+.h-sub strong{color:var(--text3);font-weight:400}
+.h-acts{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.btn-primary{font-family:var(--ff-u);font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--bg);background:var(--gold);padding:15px 36px;text-decoration:none;transition:opacity .2s;display:inline-block}
+.btn-primary:hover{opacity:.84}
+.btn-wa-h{display:inline-flex;align-items:center;gap:9px;font-family:var(--ff-u);font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#4ADE80;border:1px solid rgba(74,222,128,.25);padding:14px 26px;text-decoration:none;transition:background .2s}
+.btn-wa-h:hover{background:rgba(74,222,128,.07)}
+.btn-wa-h svg{width:15px;height:15px;fill:#4ADE80}
+.btn-ghost{font-family:var(--ff-u);font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--text2);text-decoration:none;border-bottom:1px solid rgba(106,98,88,.35);padding-bottom:2px;transition:color .2s,border-color .2s}
+.btn-ghost:hover{color:var(--text);border-color:var(--text2)}
+.h-scroll{position:absolute;right:64px;bottom:52px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px}
+.h-scroll span{font-family:var(--ff-u);font-size:8px;letter-spacing:.26em;text-transform:uppercase;color:var(--text2);writing-mode:vertical-rl;opacity:.4}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--gold),transparent);animation:sl 2.2s ease-in-out infinite}
+@keyframes sl{0%,100%{opacity:.15}50%{opacity:.85}}
+
+/* TRUST BAND */
+#trust{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:40px 64px}
+.trust-lbl{font-family:var(--ff-u);font-size:8.5px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--text2);margin-bottom:28px;opacity:.4}
+.trust-grid{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line)}
+.trust-item{padding:14px 38px;border-right:1px solid var(--line);font-family:var(--ff-u);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--text2);white-space:nowrap;transition:color .25s,background .25s;cursor:default}
+.trust-item:last-child{border-right:none}
+.trust-item:hover{color:var(--gold-lt);background:var(--gold-dim)}
+.trust-item.feat{color:var(--stone);opacity:.9}
+
+/* STATS */
+.stats-bar{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line)}
+.s-item{padding:40px 48px;border-right:1px solid var(--line);position:relative;overflow:hidden;transition:background .3s}
+.s-item:last-child{border-right:none}
+.s-item:hover{background:var(--bg2)}
+.s-accent{position:absolute;top:0;left:0;width:2px;height:0;background:var(--gold);transition:height .65s ease}
+.s-item.visible .s-accent{height:100%}
+.s-num{font-family:var(--ff-d);font-size:46px;font-weight:200;color:var(--gold);line-height:1;margin-bottom:9px}
+.s-lbl{font-family:var(--ff-u);font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text2)}
+
+/* MARQUEE */
+.mq-wrap{overflow:hidden;padding:14px 0;border-bottom:1px solid var(--line);background:var(--bg3)}
+.mq-track{display:flex;animation:mq 50s linear infinite;width:max-content}
+.mq-item{font-family:var(--ff-u);font-size:9px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--text2);white-space:nowrap;padding:0 48px;display:flex;align-items:center;gap:48px;opacity:.35}
+.mq-dot{width:3px;height:3px;border-radius:50%;background:var(--gold);flex-shrink:0}
+@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:128px 64px}
+.s-label{font-family:var(--ff-u);font-size:9px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:24px;display:flex;align-items:center;gap:14px}
+.s-label::before{content:'';width:28px;height:1px;background:var(--gold)}
+.s-ttl{font-family:var(--ff-d);font-size:clamp(36px,5vw,74px);font-weight:300;line-height:1.04}
+.s-ttl em{font-style:italic;font-weight:200;color:var(--stone)}
+
+/* ─── MARCAS (tabbed) ─── */
+#marcas{background:var(--bg);border-top:1px solid var(--line);padding-bottom:0}
+.marcas-head{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:64px}
+.marcas-intro p{font-size:14.5px;font-weight:300;color:var(--text2);line-height:1.88;margin-top:24px}
+
+/* Tab nav */
+.brand-tabs{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin-bottom:2px}
+.b-tab{padding:28px 32px;border-right:1px solid var(--line);cursor:none;transition:background .25s;position:relative}
+.b-tab:last-child{border-right:none}
+.b-tab.active{background:var(--bg3)}
+.b-tab.active::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold)}
+.b-tab-brand{font-family:var(--ff-u);font-size:9px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--text2);margin-bottom:8px;transition:color .25s}
+.b-tab.active .b-tab-brand{color:var(--gold)}
+.b-tab-cat{font-family:var(--ff-d);font-size:20px;font-weight:300;color:var(--text2);line-height:1.2;transition:color .25s}
+.b-tab.active .b-tab-cat{color:var(--text)}
+.b-tab-sub{font-size:11.5px;font-weight:300;color:var(--text2);margin-top:6px;opacity:.6}
+
+/* Brand panels */
+.brand-panel{display:none;border:1px solid var(--line);border-top:none;background:var(--bg2)}
+.brand-panel.active{display:block}
+.bp-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.bp-left{padding:56px 52px;border-right:1px solid var(--line)}
+.bp-right{display:grid;grid-template-rows:1fr 1fr;gap:0}
+.bp-img{position:relative;overflow:hidden;min-height:240px}
+.bp-img img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.55) saturate(.7);transition:transform .7s ease,filter .7s ease}
+.bp-img:hover img{transform:scale(1.04);filter:brightness(.45) saturate(.6)}
+.bp-img-label{position:absolute;bottom:20px;left:24px;right:24px;z-index:2}
+.bp-img-lbl-n{font-family:var(--ff-u);font-size:8.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.bp-img-lbl-t{font-family:var(--ff-d);font-size:18px;font-weight:300;color:var(--text)}
+.bp-img:first-child{border-bottom:1px solid var(--line)}
+.bp-brand-name{font-family:var(--ff-u);font-size:9px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.bp-title{font-family:var(--ff-d);font-size:34px;font-weight:300;line-height:1.12;margin-bottom:20px}
+.bp-desc{font-size:14px;font-weight:300;color:var(--text2);line-height:1.85;margin-bottom:32px}
+.bp-productos{margin-bottom:32px}
+.bp-prod-ttl{font-family:var(--ff-u);font-size:8.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--text2);margin-bottom:14px;opacity:.6}
+.bp-prod-grid{display:flex;flex-wrap:wrap;gap:8px}
+.bp-prod-tag{font-family:var(--ff-u);font-size:9.5px;font-weight:600;letter-spacing:.1em;padding:7px 14px;border:1px solid var(--line);color:var(--text3);transition:border-color .2s,color .2s}
+.bp-prod-tag:hover{border-color:var(--gold);color:var(--gold)}
+.bp-prod-tag.highlight{border-color:rgba(196,168,108,.3);color:var(--stone)}
+.bp-cta-row{display:flex;gap:16px;align-items:center}
+.btn-spec{font-family:var(--ff-u);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--bg);background:var(--gold);padding:13px 28px;text-decoration:none;transition:opacity .2s;display:inline-block}
+.btn-spec:hover{opacity:.84}
+.btn-spec-g{font-family:var(--ff-u);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text2);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .2s}
+.btn-spec-g:hover{color:var(--text)}
+
+/* ─── SOLUCIONES POR ESPACIO ─── */
+#espacios{background:var(--bg2);border-top:1px solid var(--line)}
+.esp-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:52px}
+.esp-tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:48px}
+.esp-tab{font-family:var(--ff-u);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:16px 32px;color:var(--text2);cursor:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s}
+.esp-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.esp-tab:hover:not(.active){color:var(--text3)}
+.esp-panel{display:none}
+.esp-panel.active{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.esp-card{background:var(--bg3);border:1px solid var(--line);padding:40px 36px;transition:background .28s,border-color .28s;position:relative;overflow:hidden}
+.esp-card:hover{background:var(--bg4);border-color:rgba(196,168,108,.14)}
+.esp-card-bar{position:absolute;top:0;left:0;width:0;height:2px;background:var(--gold);transition:width .45s}
+.esp-card:hover .esp-card-bar{width:100%}
+.esp-card-ico{font-size:20px;margin-bottom:20px}
+.esp-card-ttl{font-family:var(--ff-d);font-size:22px;font-weight:300;margin-bottom:12px;line-height:1.1}
+.esp-card-desc{font-size:13px;font-weight:300;color:var(--text2);line-height:1.78;margin-bottom:20px}
+.esp-card-brands{font-family:var(--ff-u);font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--text2);border-top:1px solid var(--line2);padding-top:16px}
+
+/* ─── PROYECTOS ─── */
+#proyectos{background:var(--bg);border-top:1px solid var(--line)}
+.proy-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:52px}
+.proy-mosaic{display:grid;grid-template-columns:1.5fr 1fr 1fr;grid-template-rows:320px 260px;gap:2px}
+.proy-card{position:relative;overflow:hidden}
+.proy-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .75s ease,filter .75s ease;filter:brightness(.5) saturate(.65)}
+.proy-card:hover img{transform:scale(1.05);filter:brightness(.35) saturate(.5)}
+.proy-card.large{grid-row:1/3}
+.proy-info{position:absolute;bottom:0;left:0;right:0;padding:24px 28px;background:linear-gradient(to top,rgba(7,7,6,.92),transparent);transition:opacity .3s}
+.proy-cat{font-family:var(--ff-u);font-size:8px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.proy-name{font-family:var(--ff-d);font-size:20px;font-weight:300;color:var(--text);line-height:1.1}
+.proy-loc{font-size:11.5px;font-weight:300;color:var(--text2);margin-top:4px;font-family:var(--ff-u);letter-spacing:.04em}
+.proy-card.large .proy-name{font-size:28px}
+
+/* ─── COTIZACION ─── */
+#cotiza{background:var(--bg2);border-top:1px solid var(--line)}
+.cot-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:0;border:1px solid var(--line);margin-top:52px}
+.cot-left{padding:64px 56px;background:var(--bg3);border-right:1px solid var(--line)}
+.cot-l-ttl{font-family:var(--ff-d);font-size:clamp(28px,3.5vw,50px);font-weight:300;line-height:1.12;margin-bottom:20px}
+.cot-l-ttl em{font-style:italic;font-weight:200;color:var(--stone)}
+.cot-l-body{font-size:14px;font-weight:300;color:var(--text2);line-height:1.88;margin-bottom:44px}
+.cot-promises{display:flex;flex-direction:column}
+.cot-p-item{padding:16px 0;border-bottom:1px solid var(--line2);display:flex;align-items:flex-start;gap:16px}
+.cot-p-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:5px}
+.cot-p-main{font-family:var(--ff-u);font-size:11px;font-weight:600;letter-spacing:.03em;color:var(--text)}
+.cot-p-sub{font-family:var(--ff-u);font-size:10px;letter-spacing:.04em;color:var(--text2);margin-top:2px}
+.cot-wa{margin-top:36px;display:flex;align-items:center;gap:16px;padding:20px 24px;border:1px solid rgba(74,222,128,.15);background:rgba(74,222,128,.04);text-decoration:none;transition:background .2s}
+.cot-wa:hover{background:rgba(74,222,128,.07)}
+.cot-wa-ico{width:40px;height:40px;background:rgba(74,222,128,.12);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cot-wa-ico svg{width:20px;height:20px;fill:#4ADE80}
+.cot-wa-lbl{font-family:var(--ff-u);font-size:8.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--text2);margin-bottom:4px}
+.cot-wa-num{font-family:var(--ff-d);font-size:22px;font-weight:300;color:var(--text)}
+.cot-right{padding:64px 56px}
+.cot-f-ttl{font-family:var(--ff-u);font-size:9px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:36px}
+.f-group{margin-bottom:18px}
+.f-lbl{font-family:var(--ff-u);font-size:8.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--text2);display:block;margin-bottom:9px}
+.f-input,.f-sel,.f-ta{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);font-family:var(--ff-b);font-size:13.5px;font-weight:300;padding:13px 16px;outline:none;transition:border-color .22s;appearance:none;border-radius:0}
+.f-input:focus,.f-sel:focus,.f-ta:focus{border-color:rgba(196,168,108,.38)}
+.f-input::placeholder,.f-ta::placeholder{color:var(--text2);opacity:.45}
+.f-ta{resize:none;height:90px}
+.f-sel option{background:var(--bg2);color:var(--text)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f-submit{width:100%;background:var(--gold);color:var(--bg);font-family:var(--ff-u);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:16px;border:none;cursor:none;transition:opacity .2s;margin-top:4px}
+.f-submit:hover{opacity:.86}
+.f-note{margin-top:14px;font-family:var(--ff-u);font-size:9.5px;letter-spacing:.08em;color:var(--text2);display:flex;align-items:center;justify-content:center;gap:6px}
+.f-note strong{color:var(--gold);font-weight:600}
+
+/* ─── PROCESO ─── */
+#proceso{background:var(--bg);border-top:1px solid var(--line)}
+.proc-head{text-align:center;margin-bottom:80px}
+.proc-ttl{font-family:var(--ff-d);font-size:clamp(38px,5.5vw,80px);font-weight:300;line-height:1.02;margin-bottom:18px}
+.proc-ttl em{font-style:italic;font-weight:200;color:var(--stone)}
+.proc-sub{font-size:14px;font-weight:300;color:var(--text2);max-width:420px;margin:0 auto;line-height:1.82}
+.proc-steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.step{padding:48px 36px;border-right:1px solid var(--line);position:relative;transition:background .28s}
+.step:last-child{border-right:none}
+.step:hover{background:var(--bg2)}
+.step-n{position:absolute;top:24px;right:24px;font-family:var(--ff-d);font-size:76px;font-weight:200;color:rgba(196,168,108,.045);line-height:1}
+.step-ico{width:32px;height:32px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:24px}
+.step-ico span{font-family:var(--ff-u);font-size:10px;font-weight:700;color:var(--gold)}
+.step-ttl{font-family:var(--ff-u);font-size:12px;font-weight:700;letter-spacing:.05em;margin-bottom:14px;color:var(--text)}
+.step-body{font-size:13px;font-weight:300;color:var(--text2);line-height:1.78}
+.step-hl{margin-top:20px;padding:14px 16px;background:var(--bg2);border-left:2px solid var(--gold)}
+.step-hl p{font-family:var(--ff-u);font-size:10px;font-weight:700;color:var(--gold);letter-spacing:.06em}
+
+/* ─── CTA BAND ─── */
+#cta-band{background:var(--gold);padding:100px 64px;display:grid;grid-template-columns:1fr auto;gap:64px;align-items:center}
+.cta-lbl{font-family:var(--ff-u);font-size:9px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:rgba(12,11,8,.42);margin-bottom:18px}
+.cta-ttl{font-family:var(--ff-d);font-size:clamp(32px,5vw,72px);font-weight:300;color:var(--bg);line-height:1.04}
+.cta-ttl em{font-style:italic;font-weight:200}
+.cta-btns{display:flex;flex-direction:column;gap:12px;align-items:flex-end;flex-shrink:0}
+.btn-dk{font-family:var(--ff-u);font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);background:var(--bg);padding:17px 40px;text-decoration:none;display:inline-block;transition:opacity .2s;white-space:nowrap}
+.btn-dk:hover{opacity:.88}
+.btn-wa-dk{font-family:var(--ff-u);font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--bg);border:1px solid rgba(7,7,6,.22);padding:14px 32px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:background .2s}
+.btn-wa-dk:hover{background:rgba(7,7,6,.07)}
+
+/* ─── CONTACTO ─── */
+#contacto{background:var(--bg2);border-top:1px solid var(--line)}
+.c-grid{display:grid;grid-template-columns:1fr 1px 1fr;gap:0;margin-top:52px}
+.c-divider{background:var(--line)}
+.c-info{padding-right:72px}
+.c-form-wrap{padding-left:72px}
+.c-ttl{font-family:var(--ff-d);font-size:clamp(32px,4vw,58px);font-weight:300;line-height:1.1;margin-bottom:24px}
+.c-ttl em{font-style:italic;font-weight:200;color:var(--stone)}
+.c-body{font-size:14px;font-weight:300;color:var(--text2);line-height:1.88;margin-bottom:40px}
+.c-details{display:flex;flex-direction:column}
+.c-det{padding:16px 0;border-bottom:1px solid var(--line2)}
+.c-det-lbl{font-family:var(--ff-u);font-size:8px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--text2);margin-bottom:6px;opacity:.5}
+.c-det-val{font-size:13.5px;font-weight:300;color:var(--text)}
+.c-det-val.gold{color:var(--gold)}
+.c-det-val a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(196,168,108,.18);padding-bottom:1px;transition:border-color .2s,color .2s}
+.c-det-val a:hover{color:var(--gold);border-color:var(--gold)}
+.c-wa-link{margin-top:32px;display:flex;align-items:center;gap:18px;padding:22px 26px;background:var(--bg3);border:1px solid var(--line);text-decoration:none;transition:border-color .28s}
+.c-wa-link:hover{border-color:rgba(74,222,128,.2)}
+.c-wa-ico{width:40px;height:40px;background:rgba(74,222,128,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.c-wa-ico svg{width:20px;height:20px;fill:#4ADE80}
+.c-wa-l{font-family:var(--ff-u);font-size:8.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--text2);margin-bottom:4px}
+.c-wa-n{font-family:var(--ff-d);font-size:22px;font-weight:300;color:var(--text)}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--line);padding:36px 64px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:40px}
+.f-logo{font-family:var(--ff-u);font-size:12px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--text2)}
+.f-logo span{color:var(--gold)}
+.f-nav{display:flex;gap:28px;list-style:none;justify-content:center}
+.f-nav a{font-family:var(--ff-u);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--text2);text-decoration:none;opacity:.35;transition:opacity .2s}
+.f-nav a:hover{opacity:.9}
+.f-right{text-align:right}
+.f-copy{font-family:var(--ff-u);font-size:9px;letter-spacing:.08em;color:var(--text2);opacity:.28;margin-bottom:4px}
+.f-cert{font-family:var(--ff-u);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);opacity:.5}
+
+/* FLOATING WA */
+#wa-float{position:fixed;bottom:28px;right:28px;z-index:500}
+.wa-float-btn{width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,.22);transition:transform .2s,box-shadow .2s}
+.wa-float-btn:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(37,211,102,.3)}
+.wa-float-btn svg{width:26px;height:26px;fill:white}
+
+/* REVEALS */
+.rev{opacity:0;transform:translateY(22px);transition:opacity .88s ease,transform .88s ease}
+.rev.in{opacity:1;transform:translateY(0)}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}.rd4{transition-delay:.4s}
+
+::selection{background:var(--gold);color:var(--bg)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .nav-inner{padding:16px 24px}
+  nav.scrolled .nav-inner{padding:11px 24px}
+  .n-links,.n-phone{display:none}
+  section{padding:80px 24px}
+  .h-cnt{padding:0 24px 72px}
+  .h-scroll{right:24px}
+  .stats-bar{grid-template-columns:repeat(3,1fr)}
+  .s-item:nth-child(4),.s-item:nth-child(5){border-top:1px solid var(--line)}
+  .marcas-head{grid-template-columns:1fr}
+  .brand-tabs{grid-template-columns:repeat(2,1fr)}
+  .b-tab:nth-child(2){border-right:none}
+  .b-tab:nth-child(3),.b-tab:nth-child(4){border-top:1px solid var(--line)}
+  .b-tab:nth-child(4){border-right:none}
+  .bp-grid{grid-template-columns:1fr}
+  .bp-right{grid-template-rows:auto auto}
+  .bp-img{min-height:180px}
+  .bp-left{border-right:none;border-bottom:1px solid var(--line)}
+  .esp-panel.active{grid-template-columns:1fr}
+  .proy-mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .proy-card.large{grid-row:auto}
+  .cot-wrap{grid-template-columns:1fr}
+  .cot-left{border-right:none;border-bottom:1px solid var(--line)}
+  .proc-steps{grid-template-columns:1fr 1fr}
+  .step{border-bottom:1px solid var(--line)}
+  #cta-band{grid-template-columns:1fr;gap:32px;padding:80px 24px}
+  .cta-btns{align-items:flex-start}
+  .c-grid{grid-template-columns:1fr}
+  .c-divider{display:none}
+  .c-info{padding-right:0;margin-bottom:48px}
+  .c-form-wrap{padding-left:0}
+  .f-row{grid-template-columns:1fr}
+  footer{grid-template-columns:1fr;text-align:center;padding:28px 24px;gap:16px}
+  .f-nav{flex-wrap:wrap;justify-content:center}
+  .f-right{text-align:center}
+  #trust{padding:32px 24px}
+  .trust-item{padding:12px 20px;font-size:9px}
+  .esp-head{flex-direction:column;align-items:flex-start;gap:16px}
+  .proy-head{flex-direction:column;align-items:flex-start;gap:16px}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<!-- FLOAT WA -->
+<div id="wa-float">
+  <a href="https://wa.me/5215540943201?text=Hola%2C%20me%20interesa%20solicitar%20una%20cotizaci%C3%B3n." class="wa-float-btn" target="_blank">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="n-logo">Solar<span>q</span></a>
+    <ul class="n-links">
+      <li><a href="#marcas">Marcas</a></li>
+      <li><a href="#espacios">Soluciones</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#cotiza">Cotizar</a></li>
+    </ul>
+    <div class="n-right">
+      <a href="tel:5554094320" class="n-phone">55 4094 3201</a>
+      <a href="https://wa.me/5215540943201" class="n-wa" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <a href="#cotiza" class="n-cta">Cotizar</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="h-bg"></div>
+  <div class="h-grain"></div>
+  <div class="h-over"></div>
+  <div class="h-side"></div>
+  <div class="h-cnt">
+    <div class="h-tag">Ciudad de México · Toda la República · Centroamérica · Desde 1990</div>
+    <h1 class="h-ttl">
+      Criterio<br>sobre <em>catálogo.</em>
+    </h1>
+    <p class="h-sub">
+      Treinta y cinco años especificando los sistemas que transforman proyectos de alto nivel.<br>
+      <strong>Distribuidor exclusivo Hunter Douglas en México.</strong>
+    </p>
+    <div class="h-acts">
+      <a href="#cotiza" class="btn-primary">Solicitar Cotización</a>
+      <a href="https://wa.me/5215540943201?text=Hola%2C%20quisiera%20cotizar%20para%20mi%20proyecto." class="btn-wa-h" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp directo
+      </a>
+      <a href="#marcas" class="btn-ghost">Ver portafolio →</a>
+    </div>
+  </div>
+  <div class="h-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- TRUST BAND -->
+<div id="trust">
+  <div class="trust-lbl">Clientes y proyectos de referencia</div>
+  <div class="trust-grid">
+    <div class="trust-item feat">Banyan Tree</div>
+    <div class="trust-item feat">Four Seasons</div>
+    <div class="trust-item feat">WeWork ×3</div>
+    <div class="trust-item feat">Hermès</div>
+    <div class="trust-item feat">Louis Vuitton</div>
+    <div class="trust-item feat">Tiffany &amp; Co.</div>
+    <div class="trust-item">Van Cleef</div>
+    <div class="trust-item">Cisco</div>
+    <div class="trust-item">AT&amp;T</div>
+    <div class="trust-item">Accenture</div>
+    <div class="trust-item">BBVA Landmark</div>
+    <div class="trust-item">Sordo Madaleno</div>
+    <div class="trust-item">Legorreta</div>
+    <div class="trust-item">Sofía Aspe</div>
+    <div class="trust-item">ORIX</div>
+    <div class="trust-item">GAYA</div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="s-item rev"><div class="s-accent"></div><div class="s-num">35+</div><div class="s-lbl">Años de trayectoria</div></div>
+  <div class="s-item rev rd1"><div class="s-accent"></div><div class="s-num">48h</div><div class="s-lbl">Respuesta garantizada</div></div>
+  <div class="s-item rev rd2"><div class="s-accent"></div><div class="s-num">4</div><div class="s-lbl">Marcas élite distribuidas</div></div>
+  <div class="s-item rev rd3"><div class="s-accent"></div><div class="s-num">MX</div><div class="s-lbl">República + Centroamérica</div></div>
+  <div class="s-item rev rd4"><div class="s-accent"></div><div class="s-num">#1</div><div class="s-lbl">Dist. exclusivo Hunter Douglas</div></div>
+</div>
+
+<!-- MARQUEE -->
+<div class="mq-wrap">
+  <div class="mq-track">
+    <div class="mq-item">Hunter Douglas — Distribuidor Exclusivo<div class="mq-dot"></div></div>
+    <div class="mq-item">Armstrong<div class="mq-dot"></div></div>
+    <div class="mq-item">Teknostep<div class="mq-dot"></div></div>
+    <div class="mq-item">Hunter Fan<div class="mq-dot"></div></div>
+    <div class="mq-item">Especificación Arquitectónica<div class="mq-dot"></div></div>
+    <div class="mq-item">Residencial · Corporativo · Hotelería · Retail<div class="mq-dot"></div></div>
+    <div class="mq-item">México · Guatemala · Costa Rica · Panamá<div class="mq-dot"></div></div>
+    <div class="mq-item">Hunter Douglas — Distribuidor Exclusivo<div class="mq-dot"></div></div>
+    <div class="mq-item">Armstrong<div class="mq-dot"></div></div>
+    <div class="mq-item">Teknostep<div class="mq-dot"></div></div>
+    <div class="mq-item">Hunter Fan<div class="mq-dot"></div></div>
+    <div class="mq-item">Especificación Arquitectónica<div class="mq-dot"></div></div>
+    <div class="mq-item">Residencial · Corporativo · Hotelería · Retail<div class="mq-dot"></div></div>
+    <div class="mq-item">México · Guatemala · Costa Rica · Panamá<div class="mq-dot"></div></div>
+  </div>
+</div>
+
+<!-- MARCAS CON PRODUCTOS REALES -->
+<section id="marcas">
+  <div class="s-label">Portafolio Curado</div>
+  <div class="marcas-head">
+    <div>
+      <h2 class="s-ttl rev">No llevamos<br>cualquier marca.<br><em>Las correctas.</em></h2>
+      <p class="marcas-intro rev rd2">Cada marca fue seleccionada por su posicionamiento en proyectos de alto nivel, soporte técnico y trayectoria de especificación arquitectónica en México y el mundo. Criterio sobre catálogo.</p>
+    </div>
+    <div class="rev rd2" style="padding-bottom:8px">
+      <div style="font-family:var(--ff-u);font-size:9px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--text2);margin-bottom:12px;opacity:.5">Acceso a especificaciones técnicas</div>
+      <a href="#cotiza" class="btn-primary">Solicitar fichas técnicas →</a>
+    </div>
+  </div>
+
+  <!-- BRAND TABS -->
+  <div class="brand-tabs">
+    <div class="b-tab active" data-brand="hd">
+      <div class="b-tab-brand">Hunter Douglas</div>
+      <div class="b-tab-cat">Control Solar</div>
+      <div class="b-tab-sub">Distribuidor exclusivo MX</div>
+    </div>
+    <div class="b-tab" data-brand="arm">
+      <div class="b-tab-brand">Armstrong</div>
+      <div class="b-tab-cat">Sistemas de Techo</div>
+      <div class="b-tab-sub">Acústica y diseño</div>
+    </div>
+    <div class="b-tab" data-brand="tek">
+      <div class="b-tab-brand">Teknostep</div>
+      <div class="b-tab-cat">Pisos Premium</div>
+      <div class="b-tab-sub">Residencial y comercial</div>
+    </div>
+    <div class="b-tab" data-brand="hf">
+      <div class="b-tab-brand">Hunter Fan</div>
+      <div class="b-tab-cat">Ventilación</div>
+      <div class="b-tab-sub">Diseño arquitectónico</div>
+    </div>
+  </div>
+
+  <!-- HD PANEL -->
+  <div class="brand-panel active" id="panel-hd">
+    <div class="bp-grid">
+      <div class="bp-left">
+        <div class="bp-brand-name">Hunter Douglas — Distribuidor Exclusivo en México</div>
+        <div class="bp-title">La marca más especificada en control solar del mundo</div>
+        <p class="bp-desc">Líder mundial en sistemas de oscurecimiento, control solar y fachadas arquitectónicas. Presente en los proyectos más exigentes de más de 100 países. Nuestra distribución exclusiva en México garantiza acceso prioritario a todo el portafolio, soporte técnico certificado y tiempos de entrega optimizados.</p>
+        <div class="bp-productos">
+          <div class="bp-prod-ttl">Sistemas disponibles</div>
+          <div class="bp-prod-grid">
+            <span class="bp-prod-tag highlight">Silhouette®</span>
+            <span class="bp-prod-tag highlight">Pirouette®</span>
+            <span class="bp-prod-tag highlight">Duette® Honeycomb</span>
+            <span class="bp-prod-tag highlight">Luminette®</span>
+            <span class="bp-prod-tag">Roller Shades</span>
+            <span class="bp-prod-tag">Provenance® Woven</span>
+            <span class="bp-prod-tag">Vignette® Modern Roman</span>
+            <span class="bp-prod-tag">Sonnette™ Cellular</span>
+            <span class="bp-prod-tag">Palm Beach™ Shutters</span>
+            <span class="bp-prod-tag">Skyline® Panel</span>
+            <span class="bp-prod-tag">Facette® Pleated</span>
+            <span class="bp-prod-tag">Motorización PowerView®</span>
+            <span class="bp-prod-tag">Sistemas de Fachada</span>
+          </div>
+        </div>
+        <div class="bp-cta-row">
+          <a href="#cotiza" class="btn-spec">Especificar sistema →</a>
+          <a href="#cotiza" class="btn-spec-g">Descargar catálogo</a>
+        </div>
+      </div>
+      <div class="bp-right">
+        <div class="bp-img">
+          <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80" alt="Hunter Douglas Silhouette">
+          <div class="bp-img-label">
+            <div class="bp-img-lbl-n">Silhouette® — Residencial</div>
+            <div class="bp-img-lbl-t">Control solar preciso sin perder la vista</div>
+          </div>
+        </div>
+        <div class="bp-img">
+          <img src="https://images.unsplash.com/photo-1560448204-603b3fc33ddc?auto=format&fit=crop&w=800&q=80" alt="Hunter Douglas Motorizado">
+          <div class="bp-img-label">
+            <div class="bp-img-lbl-n">PowerView® — Automatización</div>
+            <div class="bp-img-lbl-t">Control inteligente desde cualquier dispositivo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARMSTRONG PANEL -->
+  <div class="brand-panel" id="panel-arm">
+    <div class="bp-grid">
+      <div class="bp-left">
+        <div class="bp-brand-name">Armstrong World Industries</div>
+        <div class="bp-title">Estándar global en sistemas de techo</div>
+        <p class="bp-desc">La referencia mundial en techos modulares para proyectos comerciales e institucionales exigentes. Rendimiento acústico, estético y técnico sin compromiso. La primera elección de arquitectos e ingenieros en proyectos de alto presupuesto alrededor del mundo desde 1860.</p>
+        <div class="bp-productos">
+          <div class="bp-prod-ttl">Líneas disponibles</div>
+          <div class="bp-prod-grid">
+            <span class="bp-prod-tag highlight">Dune® Supreme</span>
+            <span class="bp-prod-tag highlight">Fine Fissured</span>
+            <span class="bp-prod-tag highlight">Tegular™</span>
+            <span class="bp-prod-tag highlight">Ultima® Tegular</span>
+            <span class="bp-prod-tag">Cortega® Tegular</span>
+            <span class="bp-prod-tag">Optima® Curved</span>
+            <span class="bp-prod-tag">Tatra™</span>
+            <span class="bp-prod-tag">Cirrus® Concealed</span>
+            <span class="bp-prod-tag">BioGuard® Antimicrobial</span>
+            <span class="bp-prod-tag">Calla® Concealed</span>
+            <span class="bp-prod-tag">Pisos StrataMax®</span>
+            <span class="bp-prod-tag">Excelon® Vinyl Tile</span>
+          </div>
+        </div>
+        <div class="bp-cta-row">
+          <a href="#cotiza" class="btn-spec">Especificar sistema →</a>
+          <a href="#cotiza" class="btn-spec-g">Ver fichas técnicas</a>
+        </div>
+      </div>
+      <div class="bp-right">
+        <div class="bp-img">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Armstrong Cielo raso">
+          <div class="bp-img-label">
+            <div class="bp-img-lbl-n">Dune® — Corporativo</div>
+            <div class="bp-img-lbl-t">Absorción acústica clase A</div>
+          </div>
+        </div>
+        <div class="bp-img">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=80" alt="Armstrong Oficinas">
+          <div class="bp-img-label">
+            <div class="bp-img-lbl-n">Tegular™ — Institucional</div>
+            <div class="bp-img-lbl-t">Diseño limpio para espacios de alto tráfico</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEKNOSTEP PANEL -->
+  <div class="brand-panel" id="panel-tek">
+    <div class="bp-grid">
+      <div class="bp-left">
+        <div class="bp-brand-name">Teknostep — Pisos de Alto Rendimiento</div>
+        <div class="bp-title">Durabilidad de ingeniería, estética de diseño</div>
+        <p class="bp-desc">Sistemas de pisos técnicos que combinan durabilidad superior con diseño contemporáneo para los espacios más exigentes del mercado residencial y comercial premium. Tecnología SPC y LVP de última generación con certificaciones internacionales de durabilidad y resistencia.</p>
+        <div class="bp-productos">
+          <div class="bp-prod-ttl">Colecciones disponibles</div>
+          <div class="bp-prod-grid">
+            <span class="bp-prod-tag highlight">SPC Rígido Premium</span>
+            <span class="bp-prod-tag highlight">LVP Click System</span>
+            <span class="bp-prod-tag highlight">Madera Técnica</span>
+            <span class="bp-prod-tag highlight">Piedra Natural Técnica</span>
+            <span class="bp-prod-tag">Colección Residencial</span>
+            <span class="bp-prod-tag">Colección Comercial</span>
+            <span class="bp-prod-tag">Alto Tráfico Class 43</span>
+            <span class="bp-prod-tag">Impermeable 100%</span>
+            <span class="bp-prod-tag">Base Autonivelante</span>
+            <span class="bp-prod-tag">Acabados Mate</span>
+            <span class="bp-prod-tag">Acabados Satinados</span>
+          </div>
+        </div>
+        <div class="bp-cta-row">
+          <a href="#cotiza" class="btn-spec">Solicitar muestras →</a>
+          <a href="#cotiza" class="btn-spec-g">Ver colecciones</a>
+        </div>
+      </div>
+      <div class="bp-right">
+        <div class="bp-img">
+          <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=800&q=80" alt="Teknostep residencial">
+          <div class="bp-img-label">
+            <div class="bp-img-lbl-n">SPC Premium — Residencial</div>
+            <div class="bp-img-lbl-t">Madera técnica de alta definición</div>
+          </div>
+        </div>
+        <div class="bp-img">
+          <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80" alt="Teknostep comercial">
+          <div class="bp-img-label">
+            <div class="bp-img-lbl-n">Class 43 — Comercial</div>
+            <div class="bp-img-lbl-t">Certificado para alto tráfico</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HUNTER FAN PANEL -->
+  <div class="brand-panel" id="panel-hf">
+    <div class="bp-grid">
+      <div class="bp-left">
+        <div class="bp-brand-name">Hunter Fan Company — Desde 1886</div>
+        <div class="bp-title">Ventilación que define el espacio</div>
+        <p class="bp-desc">La marca de referencia en ventiladores de techo de diseño arquitectónico. Más de 135 años de ingeniería combinada con estética que eleva cualquier interior residencial o de hospitalidad. Para proyectos que no aceptan soluciones genéricas en ningún detalle del espacio.</p>
+        <div class="bp-productos">
+          <div class="bp-prod-ttl">Colecciones disponibles</div>
+          <div class="bp-prod-grid">
+            <span class="bp-prod-tag highlight">Moderne® 52"</span>
+            <span class="bp-prod-tag highlight">Signal™ Modern</span>
+            <span class="bp-prod-tag highlight">Eratos™ 52"</span>
+            <span class="bp-prod-tag highlight">Loki® 52"</span>
+            <span class="bp-prod-tag">Mach One® Retro</span>
+            <span class="bp-prod-tag">Key Biscayne® Outdoor</span>
+            <span class="bp-prod-tag">Claudette® 52"</span>
+            <span class="bp-prod-tag">Hepburn™ 52"</span>
+            <span class="bp-prod-tag">Control WiFi SmartHome</span>
+            <span class="bp-prod-tag">Sin aspas Blade-Free</span>
+            <span class="bp-prod-tag">LED Integrado</span>
+            <span class="bp-prod-tag">Certificado húmedo</span>
+          </div>
+        </div>
+        <div class="bp-cta-row">
+          <a href="#cotiza" class="btn-spec">Especificar ventilación →</a>
+          <a href="#cotiza" class="btn-spec-g">Ver colecciones</a>
+        </div>
+      </div>
+      <div class="bp-right">
+        <div class="bp-img">
+          <img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=800&q=80" alt="Hunter Fan residencial">
+          <div class="bp-img-label">
+            <div class="bp-img-lbl-n">Moderne® — Residencial Premium</div>
+            <div class="bp-img-lbl-t">Diseño contemporáneo de alto rendimiento</div>
+          </div>
+        </div>
+        <div class="bp-img">
+          <img src="https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?auto=format&fit=crop&w=800&q=80" alt="Hunter Fan hospitalidad">
+          <div class="bp-img-label">
+            <div class="bp-img-lbl-n">Key Biscayne® — Hospitalidad</div>
+            <div class="bp-img-lbl-t">Certificado para exteriores húmedos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUCIONES POR ESPACIO -->
+<section id="espacios">
+  <div class="s-label">Soluciones por Tipología</div>
+  <div class="esp-head">
+    <h2 class="s-ttl rev">El sistema<br><em>correcto</em><br>para cada espacio.</h2>
+    <a href="#cotiza" class="btn-ghost rev">Asesoría técnica gratuita →</a>
+  </div>
+
+  <div class="esp-tabs">
+    <div class="esp-tab active" data-esp="residencial">Residencial</div>
+    <div class="esp-tab" data-esp="corporativo">Corporativo</div>
+    <div class="esp-tab" data-esp="hoteleria">Hotelería</div>
+    <div class="esp-tab" data-esp="retail">Retail de Lujo</div>
+  </div>
+
+  <div class="esp-panel active" id="esp-residencial">
+    <div class="esp-card rev">
+      <div class="esp-card-bar"></div>
+      <div class="esp-card-ico">🏛</div>
+      <div class="esp-card-ttl">Control Solar</div>
+      <p class="esp-card-desc">Silhouette®, Pirouette® y Duette® Honeycomb de Hunter Douglas para interiores residenciales de alto nivel. Control de luz natural sin sacrificar privacidad ni vista.</p>
+      <div class="esp-card-brands">Hunter Douglas · Motorización PowerView®</div>
+    </div>
+    <div class="esp-card rev rd1">
+      <div class="esp-card-bar"></div>
+      <div class="esp-card-ico">🪵</div>
+      <div class="esp-card-ttl">Pisos de Diseño</div>
+      <p class="esp-card-desc">Colecciones SPC y LVP de Teknostep en acabados de madera técnica y piedra natural. Durabilidad de ingeniería con la estética que los proyectos residenciales premium exigen.</p>
+      <div class="esp-card-brands">Teknostep · SPC Premium · LVP Click</div>
+    </div>
+    <div class="esp-card rev rd2">
+      <div class="esp-card-bar"></div>
+      <div class="esp-card-ico">💨</div>
+      <div class="esp-card-ttl">Ventilación de Diseño</div>
+      <p class="esp-card-desc">Ventiladores Hunter Fan que se integran como pieza de diseño — no como accesorio. Series Moderne®, Eratos™ y Hepburn™ para residencias y casas de campo de alto nivel.</p>
+      <div class="esp-card-brands">Hunter Fan · Series premium residencial</div>
+    </div>
+  </div>
+
+  <div class="esp-panel" id="esp-corporativo">
+    <div class="esp-card rev">
+      <div class="esp-card-bar"></div>
+      <div class="esp-card-ico">🔊</div>
+      <div class="esp-card-ttl">Acústica de Oficinas</div>
+      <p class="esp-card-desc">Sistemas Armstrong Dune® Supreme y Optima® Curved para oficinas corporativas y coworking. Absorción acústica Clase A que mejora el confort y la productividad del espacio.</p>
+      <div class="esp-card-brands">Armstrong · Dune® · Optima® · Tegular™</div>
+    </div>
+    <div class="esp-card rev rd1">
+      <div class="esp-card-bar"></div>
+      <div class="esp-card-ico">🌅</div>
+      <div class="esp-card-ttl">Control Solar Corporativo</div>
+      <p class="esp-card-desc">Skyline® Panel System y Luminette® Privacy Sheers de Hunter Douglas para grandes espacios de oficinas. Control de deslumbramiento en pantallas con visión exterior preservada.</p>
+      <div class="esp-card-brands">Hunter Douglas · Skyline® · Luminette®</div>
+    </div>
+    <div class="esp-card rev rd2">
+      <div class="esp-card-bar"></div>
+      <div class="esp-card-ico">🏢</div>
+      <div class="esp-card-ttl">Pisos Alto Tráfico</div>
+      <p class="esp-card-desc">Teknostep Class 43 y Armstrong Excelon® Vinyl Tile certificados para alto tráfico comercial. Durabilidad de largo plazo con mantenimiento mínimo para grandes superficies corporativas.</p>
+      <div class="esp-card-brands">Teknostep Class 43 · Armstrong Excelon®</div>
+    </div>
+  </div>
+
+  <div class="esp-panel" id="esp-hoteleria">
+    <div class="esp-card rev">
+      <div class="esp-card-bar"></div>
+      <div class="esp-card-ico">🌙</div>
+      <div class="esp-card-ttl">Oscurecimiento Total</div>
+      <p class="esp-card-desc">Duette® Blackout y Vignette® Roman Shades de Hunter Douglas para habitaciones de hotel de lujo. Oscurecimiento total certificado sin comprometer la estética del cuarto.</p>
+      <div class="esp-card-brands">Hunter Douglas · Duette® Blackout · Vignette®</div>
+    </div>
+    <div class="esp-card rev rd1">
+      <div class="esp-card-bar"></div>
+      <div class="esp-card-ico">✦</div>
+      <div class="esp-card-ttl">Cielos Rasos de Lujo</div>
+      <p class="esp-card-desc">Sistemas Armstrong Calla® Concealed y Cirrus® para lobbies, restaurantes y spa de hoteles boutique y de lujo. Acabados de alta definición sin juntas visibles.</p>
+      <div class="esp-card-brands">Armstrong · Calla® · Cirrus® Concealed</div>
+    </div>
+    <div class="esp-card rev rd2">
+      <div class="esp-card-bar"></div>
+      <div class="esp-card-ico">🍃</div>
+      <div class="esp-card-ttl">Ventilación Exterior</div>
+      <p class="esp-card-desc">Hunter Fan Key Biscayne® y series certificadas para húmedo en terrazas, albercas y áreas exteriores de hotel. Diseño que complementa el concepto arquitectónico del proyecto.</p>
+      <div class="esp-card-brands">Hunter Fan · Certificado Húmedo · Exterior</div>
+    </div>
+  </div>
+
+  <div class="esp-panel" id="esp-retail">
+    <div class="esp-card rev">
+      <div class="esp-card-bar"></div>
+      <div class="esp-card-ico">💎</div>
+      <div class="esp-card-ttl">Control de Luz Retail</div>
+      <p class="esp-card-desc">Roller Shades y Palm Beach™ Shutters de Hunter Douglas para boutiques de lujo. Control preciso de la luz que protege producto y realza la experiencia del cliente.</p>
+      <div class="esp-card-brands">Hunter Douglas · Roller · Palm Beach™</div>
+    </div>
+    <div class="esp-card rev rd1">
+      <div class="esp-card-bar"></div>
+      <div class="esp-card-ico">🏪</div>
+      <div class="esp-card-ttl">Pisos Premium Retail</div>
+      <p class="esp-card-desc">Teknostep colección Piedra Natural Técnica para boutiques y tiendas departamentales de lujo. La apariencia del mármol y la cantera con la durabilidad que el comercio de alto tráfico necesita.</p>
+      <div class="esp-card-brands">Teknostep · Piedra Natural · Madera Técnica</div>
+    </div>
+    <div class="esp-card rev rd2">
+      <div class="esp-card-bar"></div>
+      <div class="esp-card-ico">🎯</div>
+      <div class="esp-card-ttl">Techos Diseño</div>
+      <p class="esp-card-desc">Armstrong sistemas especiales para showrooms y retail de diseño. Acabados que crean atmósfera sin comprometer la instalación de iluminación ni el acceso técnico necesario en retail.</p>
+      <div class="esp-card-brands">Armstrong · Sistemas especiales retail</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section id="proyectos">
+  <div class="s-label">Proyectos de Referencia</div>
+  <div class="proy-head">
+    <h2 class="s-ttl rev">Donde nuestros<br>sistemas <em>viven.</em></h2>
+    <a href="#contacto" class="btn-ghost rev">Hablar de su proyecto →</a>
+  </div>
+  <div class="proy-mosaic">
+    <div class="proy-card large">
+      <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80" alt="Hotel lujo">
+      <div class="proy-info">
+        <div class="proy-cat">Hotelería · Hunter Douglas + Armstrong</div>
+        <div class="proy-name">Proyecto Banyan Tree</div>
+        <div class="proy-loc">México · Control solar + cielos rasos</div>
+      </div>
+    </div>
+    <div class="proy-card">
+      <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=80" alt="Corporativo">
+      <div class="proy-info">
+        <div class="proy-cat">Corporativo · Armstrong + Hunter Douglas</div>
+        <div class="proy-name">WeWork CDMX</div>
+        <div class="proy-loc">Ciudad de México</div>
+      </div>
+    </div>
+    <div class="proy-card">
+      <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80" alt="Residencial">
+      <div class="proy-info">
+        <div class="proy-cat">Residencial · Teknostep + Hunter Fan</div>
+        <div class="proy-name">Residencia Lomas</div>
+        <div class="proy-loc">CDMX · Pisos + ventilación</div>
+      </div>
+    </div>
+    <div class="proy-card">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80" alt="Retail lujo">
+      <div class="proy-info">
+        <div class="proy-cat">Retail de Lujo · Hunter Douglas</div>
+        <div class="proy-name">Boutique Hermès</div>
+        <div class="proy-loc">Polanco, CDMX</div>
+      </div>
+    </div>
+    <div class="proy-card">
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Four Seasons">
+      <div class="proy-info">
+        <div class="proy-cat">Hotelería · Sistema integral</div>
+        <div class="proy-name">Four Seasons</div>
+        <div class="proy-loc">México</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COTIZACION -->
+<section id="cotiza">
+  <div class="s-label">Cotización Rápida</div>
+  <h2 class="s-ttl rev" style="max-width:520px;margin-bottom:0">Reciba su propuesta técnica <em>en 48 horas.</em></h2>
+  <div class="cot-wrap">
+    <div class="cot-left rev">
+      <div class="cot-l-ttl">Sin compromiso.<br>Con <em>criterio técnico.</em></div>
+      <p class="cot-l-body">Complete el formulario o escríbanos por WhatsApp. Nuestro equipo analiza su proyecto y responde con una especificación detallada y cotización formal — sin costo adicional.</p>
+      <div class="cot-promises">
+        <div class="cot-p-item"><div class="cot-p-dot"></div><div><div class="cot-p-main">Respuesta garantizada en 48 horas</div><div class="cot-p-sub">Lunes a sábado, sin excepción</div></div></div>
+        <div class="cot-p-item"><div class="cot-p-dot"></div><div><div class="cot-p-main">Especificación técnica incluida</div><div class="cot-p-sub">Fichas, rendimiento y memoria descriptiva</div></div></div>
+        <div class="cot-p-item"><div class="cot-p-dot"></div><div><div class="cot-p-main">Asesoría desde etapa de diseño</div><div class="cot-p-sub">Desde planos hasta entrega de obra</div></div></div>
+        <div class="cot-p-item"><div class="cot-p-dot"></div><div><div class="cot-p-main">Cobertura nacional y Centroamérica</div><div class="cot-p-sub">México, Guatemala, Costa Rica, Panamá</div></div></div>
+        <div class="cot-p-item"><div class="cot-p-dot"></div><div><div class="cot-p-main">Muestras físicas disponibles</div><div class="cot-p-sub">Solicitamos envío sin costo para proyectos calificados</div></div></div>
+      </div>
+      <a href="https://wa.me/5215540943201?text=Hola%2C%20quiero%20cotizar%20para%20mi%20proyecto." class="cot-wa" target="_blank">
+        <div class="cot-wa-ico">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </div>
+        <div>
+          <div class="cot-wa-lbl">WhatsApp directo — Arq. Andrés García</div>
+          <div class="cot-wa-num">55 4094 3201</div>
+        </div>
+      </a>
+    </div>
+    <div class="cot-right rev rd2">
+      <div class="cot-f-ttl">Datos del proyecto</div>
+      <form onsubmit="return false;">
+        <div class="f-row">
+          <div class="f-group">
+            <label class="f-lbl">Nombre completo</label>
+            <input type="text" class="f-input" placeholder="Arq. María González">
+          </div>
+          <div class="f-group">
+            <label class="f-lbl">Empresa / Despacho</label>
+            <input type="text" class="f-input" placeholder="González Arquitectos">
+          </div>
+        </div>
+        <div class="f-row">
+          <div class="f-group">
+            <label class="f-lbl">Correo electrónico</label>
+            <input type="email" class="f-input" placeholder="maria@despacho.mx">
+          </div>
+          <div class="f-group">
+            <label class="f-lbl">WhatsApp</label>
+            <input type="tel" class="f-input" placeholder="+52 55 1234 5678">
+          </div>
+        </div>
+        <div class="f-row">
+          <div class="f-group">
+            <label class="f-lbl">Tipo de proyecto</label>
+            <select class="f-sel">
+              <option value="" disabled selected>Seleccionar...</option>
+              <option>Residencial premium</option>
+              <option>Desarrollo inmobiliario</option>
+              <option>Corporativo / Oficinas</option>
+              <option>Hotelería y hospitalidad</option>
+              <option>Retail de lujo</option>
+              <option>Institucional</option>
+              <option>Mixto</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <label class="f-lbl">Sistema de interés</label>
+            <select class="f-sel">
+              <option value="" disabled selected>Seleccionar...</option>
+              <option>Cortinas / Persianas (Hunter Douglas)</option>
+              <option>Cielos rasos (Armstrong)</option>
+              <option>Pisos (Teknostep)</option>
+              <option>Ventiladores (Hunter Fan)</option>
+              <option>Solución integral</option>
+            </select>
+          </div>
+        </div>
+        <div class="f-group">
+          <label class="f-lbl">Descripción del proyecto</label>
+          <textarea class="f-ta" placeholder="Breve descripción, m² aproximados, ciudad y tiempo estimado de inicio..."></textarea>
+        </div>
+        <button class="f-submit" id="cot-btn">Enviar solicitud de cotización</button>
+        <div class="f-note">Respuesta garantizada en <strong>&nbsp;48 horas</strong></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso">
+  <div class="proc-head">
+    <div class="s-label" style="justify-content:center">Nuestro Proceso</div>
+    <h2 class="proc-ttl rev">Del <em>briefing</em><br>a la especificación.</h2>
+    <p class="proc-sub rev rd1">Diseñado para arquitectos y desarrolladores que necesitan certeza técnica — no solo un proveedor más.</p>
+  </div>
+  <div class="proc-steps">
+    <div class="step rev">
+      <div class="step-n">01</div>
+      <div class="step-ico"><span>01</span></div>
+      <div class="step-ttl">Consulta Inicial</div>
+      <p class="step-body">Analizamos el proyecto, requerimientos técnicos y el nivel de acabado esperado. Sin costo, sin compromiso.</p>
+    </div>
+    <div class="step rev rd1">
+      <div class="step-n">02</div>
+      <div class="step-ico"><span>02</span></div>
+      <div class="step-ttl">Especificación Técnica</div>
+      <p class="step-body">Seleccionamos los sistemas del portafolio que mejor responden al proyecto. Criterio técnico primero — precio después.</p>
+    </div>
+    <div class="step rev rd2">
+      <div class="step-n">03</div>
+      <div class="step-ico"><span>03</span></div>
+      <div class="step-ttl">Propuesta Formal</div>
+      <p class="step-body">Cotización detallada con especificaciones técnicas completas, fichas de producto y opciones de selección.</p>
+      <div class="step-hl"><p>Garantizado en 48 horas hábiles</p></div>
+    </div>
+    <div class="step rev rd3">
+      <div class="step-n">04</div>
+      <div class="step-ico"><span>04</span></div>
+      <div class="step-ttl">Instalación y Entrega</div>
+      <p class="step-body">Coordinamos con el cronograma de obra y acompañamos el proyecto hasta la entrega final al cliente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div id="cta-band">
+  <div>
+    <div class="cta-lbl">¿Listo para elevar su proyecto?</div>
+    <h2 class="cta-ttl rev">Treinta y cinco años<br>de criterio.<br><em>A su disposición.</em></h2>
+  </div>
+  <div class="cta-btns rev">
+    <a href="#cotiza" class="btn-dk">Solicitar Cotización →</a>
+    <a href="https://wa.me/5215540943201" class="btn-wa-dk" target="_blank">WhatsApp directo</a>
+  </div>
+</div>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="s-label">Contacto Directo</div>
+  <h2 class="s-ttl rev" style="max-width:540px;margin-bottom:0">Hablemos de<br>su <em>proyecto.</em></h2>
+  <div class="c-grid">
+    <div class="c-info rev">
+      <p class="c-body">Trabajamos con arquitectos, desarrolladores y diseñadores que buscan un socio técnico de confianza — no solo un proveedor que responda cuando hay urgencia.</p>
+      <div class="c-details">
+        <div class="c-det"><div class="c-det-lbl">Contacto</div><div class="c-det-val">Arq. Andrés García Manrique</div></div>
+        <div class="c-det"><div class="c-det-lbl">Teléfono</div><div class="c-det-val"><a href="tel:5554094320">55 4094 3201</a></div></div>
+        <div class="c-det"><div class="c-det-lbl">Correo</div><div class="c-det-val"><a href="mailto:solarq2@hotmail.com">solarq2@hotmail.com</a></div></div>
+        <div class="c-det"><div class="c-det-lbl">Razón Social</div><div class="c-det-val">Solución Solar Arquitectónica, S.A. de C.V.</div></div>
+        <div class="c-det"><div class="c-det-lbl">Cobertura</div><div class="c-det-val">México · Guatemala · Costa Rica · Panamá</div></div>
+        <div class="c-det"><div class="c-det-lbl">Tiempo de respuesta</div><div class="c-det-val gold">Garantizado en 48 horas</div></div>
+      </div>
+      <a href="https://wa.me/5215540943201?text=Hola%2C%20me%20interesa%20hablar%20sobre%20mi%20proyecto." class="c-wa-link" target="_blank">
+        <div class="c-wa-ico">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </div>
+        <div>
+          <div class="c-wa-l">WhatsApp directo</div>
+          <div class="c-wa-n">55 4094 3201</div>
+        </div>
+      </a>
+    </div>
+    <div class="c-divider"></div>
+    <div class="c-form-wrap rev rd2">
+      <form onsubmit="return false;">
+        <div class="f-row">
+          <div class="f-group"><label class="f-lbl">Nombre completo</label><input type="text" class="f-input" placeholder="Arq. María González"></div>
+          <div class="f-group"><label class="f-lbl">Empresa</label><input type="text" class="f-input" placeholder="González Arquitectos"></div>
+        </div>
+        <div class="f-group"><label class="f-lbl">Correo electrónico</label><input type="email" class="f-input" placeholder="maria@despacho.mx"></div>
+        <div class="f-group"><label class="f-lbl">WhatsApp / Teléfono</label><input type="tel" class="f-input" placeholder="+52 55 1234 5678"></div>
+        <div class="f-group">
+          <label class="f-lbl">Tipo de proyecto</label>
+          <select class="f-sel">
+            <option value="" disabled selected>Seleccionar...</option>
+            <option>Residencial premium</option>
+            <option>Desarrollo inmobiliario</option>
+            <option>Corporativo / Oficinas</option>
+            <option>Hotelería y hospitalidad</option>
+            <option>Retail de lujo</option>
+            <option>Institucional</option>
+          </select>
+        </div>
+        <div class="f-group"><label class="f-lbl">Mensaje</label><textarea class="f-ta" placeholder="Cuéntenos sobre su proyecto..."></textarea></div>
+        <button class="f-submit" id="contact-btn">Enviar mensaje</button>
+        <div class="f-note">Respuesta en <strong>&nbsp;48 horas</strong></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">Solar<span>q</span></div>
+  <ul class="f-nav">
+    <li><a href="#marcas">Marcas</a></li>
+    <li><a href="#espacios">Soluciones</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#cotiza">Cotizar</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div class="f-right">
+    <div class="f-copy">© 2025 Solución Solar Arquitectónica, S.A. de C.V.</div>
+    <div class="f-cert">Distribuidor Exclusivo Hunter Douglas · México</div>
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-r');
+let mx=window.innerWidth/2,my=window.innerHeight/2,rx=mx,ry=my;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button,.m-card,.s-item,.step,.trust-item,.b-tab,.esp-tab,.proy-card,.esp-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='11px';cur.style.height='11px';ring.style.width='48px';ring.style.height='48px';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='6px';cur.style.height='6px';ring.style.width='32px';ring.style.height='32px';});
+});
+
+// NAV
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>60);},{passive:true});
+
+// REVEAL
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in');});},{threshold:0.1});
+document.querySelectorAll('.rev').forEach(el=>obs.observe(el));
+
+// STATS
+const sObs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:0.3});
+document.querySelectorAll('.s-item').forEach(el=>sObs.observe(el));
+
+// BRAND TABS
+document.querySelectorAll('.b-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    const brand=tab.dataset.brand;
+    document.querySelectorAll('.b-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.brand-panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-'+brand)?.classList.add('active');
+  });
+});
+
+// ESPACIO TABS
+document.querySelectorAll('.esp-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    const esp=tab.dataset.esp;
+    document.querySelectorAll('.esp-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.esp-panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('esp-'+esp)?.classList.add('active');
+    // Re-trigger reveal for new cards
+    document.querySelectorAll('#esp-'+esp+' .rev').forEach(el=>{
+      el.classList.remove('in');
+      setTimeout(()=>el.classList.add('in'),50);
+    });
+  });
+});
+
+// FORMS
+document.getElementById('cot-btn')?.addEventListener('click',function(){
+  this.textContent='Solicitud enviada — responderemos en 48 horas';
+  this.style.cssText='background:var(--bg3);color:var(--gold);border:1px solid rgba(196,168,108,.25);width:100%;padding:16px;font-family:var(--ff-u);font-size:11px;font-weight:700;letter-spacing:.12em;';
+  this.disabled=true;
+});
+document.getElementById('contact-btn')?.addEventListener('click',function(){
+  this.textContent='Enviado — le contactamos en menos de 48 horas';
+  this.style.cssText='background:var(--bg3);color:var(--gold);border:1px solid rgba(196,168,108,.25);width:100%;padding:16px;font-family:var(--ff-u);font-size:11px;font-weight:700;letter-spacing:.12em;';
+  this.disabled=true;
+});
+</script>
+</body>
+</html>
